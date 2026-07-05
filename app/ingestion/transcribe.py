@@ -30,6 +30,11 @@ class VideoTranscriber:
             beam_size=5
         )
 
+        print("=" * 60)
+        print("Detected Language :", info.language)
+        print("Language Probability :", info.language_probability)
+        print("=" * 60)
+
         transcript = []
 
         for segment in segments:

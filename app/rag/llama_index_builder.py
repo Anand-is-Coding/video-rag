@@ -20,6 +20,9 @@ class LlamaDocumentLoader:
 
         documents = []
 
+        current_text = ""
+        current_metadata = None
+
         for item in data:
 
             document = Document(

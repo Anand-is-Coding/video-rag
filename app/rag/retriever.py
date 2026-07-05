@@ -1,13 +1,22 @@
-from llama_index.core import load_index_from_storage
-from llama_index.core import StorageContext
+import os
+
+from dotenv import load_dotenv
+
+from qdrant_client import QdrantClient
+
+from llama_index.core import (
+    VectorStoreIndex
+)
 
 from llama_index.embeddings.huggingface import (
     HuggingFaceEmbedding
 )
 
-from llama_index.vector_stores.faiss import (
-    FaissVectorStore
+from llama_index.vector_stores.qdrant import (
+    QdrantVectorStore
 )
+
+load_dotenv()
 
 
 class VideoRetriever:
@@ -19,22 +28,23 @@ class VideoRetriever:
             cache_folder="c:/Users/Anand/Desktop/video-rag/hf_cache"
         )
 
-        vector_store = FaissVectorStore.from_persist_dir("vector_db")
-
-        storage_context = StorageContext.from_defaults(
-            vector_store=vector_store,
-            persist_dir="vector_db"
+        self.client = QdrantClient(
+            url=os.getenv("QDRANT_URL"),
+            api_key=os.getenv("QDRANT_API_KEY")
         )
 
-        self.index = load_index_from_storage(
-            storage_context=storage_context,
+        self.vector_store = QdrantVectorStore(
+            client=self.client,
+            collection_name="video-rag"
+        )
+
+        self.index = VectorStoreIndex.from_vector_store(
+            vector_store=self.vector_store,
             embed_model=self.embed_model
         )
 
     def get_retriever(self):
 
         return self.index.as_retriever(
-
             similarity_top_k=20
-
         )

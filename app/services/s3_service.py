@@ -77,11 +77,22 @@ class S3Service:
             Bucket=self.bucket_name
         )
 
+        for obj in response.get("Contents", []):
+            print(obj["Key"], obj["LastModified"], flush=True)
+
         if "Contents" not in response:
             raise Exception("No videos found in S3 bucket.")
 
+        video_files = [
+            f for f in response["Contents"]
+            if f["Key"].lower().endswith((".mp4", ".mov", ".avi", ".mkv")) and not f["Key"].startswith("outputs/")
+        ]
+
+        if not video_files:
+            raise Exception("No video files (.mp4, .mov, etc.) found in S3 bucket.")
+
         latest_file = max(
-            response["Contents"],
+            video_files,
             key=lambda file: file["LastModified"]
         )
 

@@ -5,6 +5,7 @@ from app.services.s3_service import S3Service
 from app.ingestion.extract_audio import AudioExtractor
 from app.ingestion.transcribe import VideoTranscriber
 from app.ingestion.extract_frames import FrameExtractor
+from app.ingestion.scene_detector import SceneDetector
 from app.ingestion.ocr import OCRExtractor
 from app.ingestion.merge_content import ContentMerger
 
@@ -26,6 +27,8 @@ class VideoPipeline:
         self.transcriber = VideoTranscriber()
 
         self.frame_extractor = FrameExtractor()
+
+        self.scene_detector = SceneDetector()
 
         self.ocr_extractor = OCRExtractor()
 
@@ -137,7 +140,11 @@ class VideoPipeline:
 
             PipelineLogger.title("STEP 3 : EXTRACTING FRAMES")
 
-            frames = self.frame_extractor.extract(local_video)
+            # Old
+            # frames = self.frame_extractor.extract(local_video)
+
+            # New optimized scene detector
+            frames = self.scene_detector.detect(local_video)
 
             PipelineLogger.success(
                 f"Extracted {len(frames)} frames."

@@ -1,6 +1,9 @@
 from pathlib import Path
+import os
 
-import faiss
+from dotenv import load_dotenv
+
+from qdrant_client import QdrantClient
 
 from llama_index.core import (
     StorageContext,
@@ -11,12 +14,14 @@ from llama_index.embeddings.huggingface import (
     HuggingFaceEmbedding
 )
 
-from llama_index.vector_stores.faiss import (
-    FaissVectorStore
+from llama_index.vector_stores.qdrant import (
+    QdrantVectorStore
 )
 
 from app.rag.llama_index_builder import LlamaDocumentLoader
 from app.rag.node_parser import NodeParser
+
+load_dotenv()
 
 
 class IndexBuilder:
@@ -35,32 +40,28 @@ class IndexBuilder:
 
         self.node_parser = NodeParser()
 
-    def build(self, nodes):
-
-        dimension = 384
-
-        faiss_index = faiss.IndexFlatL2(dimension)
-
-        vector_store = FaissVectorStore(
-
-            faiss_index=faiss_index
-
+        self.client = QdrantClient(
+            url=os.getenv("QDRANT_URL"),
+            api_key=os.getenv("QDRANT_API_KEY")
         )
 
+        self.collection_name = "video-rag"
+
+        self.vector_store = QdrantVectorStore(
+            client=self.client,
+            collection_name=self.collection_name
+        )
+
+    def build(self, nodes):
+
         storage_context = StorageContext.from_defaults(
-
-            vector_store=vector_store
-
+            vector_store=self.vector_store
         )
 
         index = VectorStoreIndex(
-
             nodes,
-
             storage_context=storage_context,
-
             embed_model=self.embed_model
-
         )
 
         return index

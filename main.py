@@ -13,10 +13,8 @@ from app.pipeline.video_pipeline import VideoPipeline
 def main():
 
     pipeline = VideoPipeline()
-
     pipeline.run()
 
-    # Prevent OpenMP/MKL thread pool deadlock on Windows during Python interpreter shutdown
     os._exit(0)
 
 
