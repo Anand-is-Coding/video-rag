@@ -1,0 +1,83 @@
+[
+    {
+        "segment_id": 1,
+        "source_type": "video",
+        "source_name": "sample.mp4",
+        "start": 0.0,
+        "end": 3.82,
+        "duration": 3.82,
+        "text": "نمسکار, this chapter we will understand the introduction of microeconomics"
+    },
+    {
+        "segment_id": 2,
+        "source_type": "video",
+        "source_name": "sample.mp4",
+        "start": 3.82,
+        "end": 11.0,
+        "duration": 7.18,
+        "text": "this chapter we will understand, what is scarcity, what is economics, types of economy, central problems of an economy,"
+    },
+    {
+        "segment_id": 3,
+        "source_type": "video",
+        "source_name": "sample.mp4",
+        "start": 11.0,
+        "end": 19.0,
+        "duration": 8.0,
+        "text": "difference between micro and macroeconomics, positive and normative economics, opportunity cost, production, possibility curve, PPC"
+    },
+    {
+        "segment_id": 4,
+        "source_type": "video",
+        "source_name": "sample.mp4",
+        "start": 19.0,
+        "end": 23.2,
+        "duration": 4.2,
+        "text": "so let's start with the first topic, scarcity"
+    },
+    {
+        "segment_id": 5,
+        "source_type": "video",
+        "source_name": "sample.mp4",
+        "start": 23.2,
+        "end": 27.2,
+        "duration": 4.0,
+        "text": "some kids call it scarcity, some people also call it shortage of scarcity"
+    },
+    {
+        "segment_id": 6,
+        "source_type": "video",
+        "source_name": "sample.mp4",
+        "start": 27.2,
+        "end": 31.2,
+        "duration": 4.0,
+        "text": "in the ordinary language, it means that there is no shortage of scarcity"
+    },
+    {
+        "segment_id": 7,
+        "source_type": "video",
+        "source_name": "sample.mp4",
+        "start": 31.2,
+        "end": 36.2,
+        "duration": 5.0,
+        "text": "but in economics, we do not call it shortage, we understand it from a situation"
+    },
+    {
+        "segment_id": 8,
+        "source_type": "video",
+        "source_name": "sample.mp4",
+        "start": 36.2,
+        "end": 40.2,
+        "duration": 4.0,
+        "text": "if you go to your father and say, dad, I want Rs.10,000"
+    },
+    {
+        "segment_id": 9,
+        "source_type": "video",
+        "source_name": "sample.mp4",
+        "start": 40.2,
+        "end": 44.2,
+        "duration": 4.0,
+        "text": "dad saw the purse and said, not Rs.10,000, but Rs.1,000"
+    }
+]

@@ -1,0 +1,20 @@
+# Virtual Environment & Secrets
+venv/
+.env
+__pycache__/
+*.pyc
+
+# ML Models & Caches
+hf_cache/
+.paddlex/
+
+# Heavy Media Files
+uploads/
+audio/
+frames/
+clips/
+ocr/
+*.mp4
+*.wav
+*.jpg
+*.png
