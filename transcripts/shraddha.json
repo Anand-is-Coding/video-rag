@@ -1,0 +1,1997 @@
+[
+    {
+        "start": 0.0,
+        "end": 6.26,
+        "text": "Hi everyone, and today's session is going to be a one-stop tutorial to understand rag, which is a retrieval augmented generation."
+    },
+    {
+        "start": 6.26,
+        "end": 9.74,
+        "text": "Now, it sounds complicated, but it's actually a very simple concept of AI."
+    },
+    {
+        "start": 9.74,
+        "end": 15.66,
+        "text": "Rags are actually very popular in a very popular way, because they are one of the most practical applications of AI in the real world."
+    },
+    {
+        "start": 15.66,
+        "end": 23.74,
+        "text": "Almost every domain has a rag application, whether it be customer support, medical, legal, finance, compliance or research."
+    },
+    {
+        "start": 23.74,
+        "end": 27.7,
+        "text": "In fact, if I share a personal experience, recently I got my blood test done."
+    },
+    {
+        "start": 27.9,
+        "end": 33.5,
+        "text": "And just application has a full blood report, where I got an AI-generated summary for my report,"
+    },
+    {
+        "start": 33.5,
+        "end": 36.7,
+        "text": "along with FAQ specific to my personal data."
+    },
+    {
+        "start": 36.7,
+        "end": 38.9,
+        "text": "And with that, I have some personal suggestions."
+    },
+    {
+        "start": 38.9,
+        "end": 43.9,
+        "text": "Now, this is a capability, which has a normal system, such as a 4GPD, or a Gemini."
+    },
+    {
+        "start": 43.9,
+        "end": 47.7,
+        "text": "It doesn't have it, because they don't have access to this particular data."
+    },
+    {
+        "start": 47.7,
+        "end": 54.7,
+        "text": "But this is a capability, which has a lot of enterprise level applications, in today's rate, because of Rags."
+    },
+    {
+        "start": 54.7,
+        "end": 57.7,
+        "text": "So, in today's session, we are going to understand the indepth."
+    },
+    {
+        "start": 57.7,
+        "end": 60.7,
+        "text": "So, we will cover what exactly are Rags. Why are they so popular?"
+    },
+    {
+        "start": 60.7,
+        "end": 62.7,
+        "text": "We will talk about the entire rag pipeline."
+    },
+    {
+        "start": 62.7,
+        "end": 68.7,
+        "text": "And with that, we will discuss some of the most popular rag architectures and use cases, which are actually being used in the industry."
+    },
+    {
+        "start": 68.7,
+        "end": 70.7,
+        "text": "Now, to understand rag, let's take two cases."
+    },
+    {
+        "start": 70.7,
+        "end": 73.7,
+        "text": "Case one is our student one, which is the exam."
+    },
+    {
+        "start": 73.7,
+        "end": 75.7,
+        "text": "So, today, they have a lot of books."
+    },
+    {
+        "start": 75.7,
+        "end": 80.7,
+        "text": "The students are going to learn a lot, they are going to memorize a lot, and depending on their learnings and memorizations,"
+    },
+    {
+        "start": 80.7,
+        "end": 83.7,
+        "text": "all the questions will be answered by the students."
+    },
+    {
+        "start": 83.7,
+        "end": 88.7,
+        "text": "This is how a normal LLMs like GPT, Gemini and Claude works."
+    },
+    {
+        "start": 88.7,
+        "end": 93.7,
+        "text": "Basically, all our LLMs, all our normal models, they are trained on large data sets."
+    },
+    {
+        "start": 93.7,
+        "end": 98.7,
+        "text": "And after that, once the training is done, no user will create any new query."
+    },
+    {
+        "start": 98.7,
+        "end": 105.7,
+        "text": "So, this LLMs based on their training, they are going to produce, or they are going to generate some answer, or generate some content."
+    },
+    {
+        "start": 105.7,
+        "end": 108.7,
+        "text": "And from here, we have a keyword, generation."
+    },
+    {
+        "start": 108.7,
+        "end": 109.7,
+        "text": "Now, let's take case two."
+    },
+    {
+        "start": 109.7,
+        "end": 112.7,
+        "text": "In case two, we have a student two, which is the exam."
+    },
+    {
+        "start": 112.7,
+        "end": 116.7,
+        "text": "This student has a lot of books, which will learn a lot, and memorize them."
+    },
+    {
+        "start": 116.7,
+        "end": 120.7,
+        "text": "But when the student exam is done, it's going to be an open book exam."
+    },
+    {
+        "start": 120.7,
+        "end": 126.7,
+        "text": "So, students will be allowed to access the book, they can verify facts, they can verify information in real time,"
+    },
+    {
+        "start": 126.7,
+        "end": 128.7,
+        "text": "they can look for up to date information in the book."
+    },
+    {
+        "start": 128.7,
+        "end": 136.7,
+        "text": "So, the high chance is that students will perform better in the exam, because they are able to look up information in the real time."
+    },
+    {
+        "start": 136.7,
+        "end": 139.7,
+        "text": "And this is exactly how RAG works."
+    },
+    {
+        "start": 139.7,
+        "end": 141.7,
+        "text": "So, RAG is not a single technology."
+    },
+    {
+        "start": 141.7,
+        "end": 150.7,
+        "text": "RAG is basically a technique, which we use to generate answers of our models, to improve its accuracy and quality."
+    },
+    {
+        "start": 150.7,
+        "end": 151.7,
+        "text": "And how does it work?"
+    },
+    {
+        "start": 151.7,
+        "end": 158.7,
+        "text": "Basically, in RAG's, we allow our LLMs, we allow our model to access a real time and up to date database,"
+    },
+    {
+        "start": 158.7,
+        "end": 166.7,
+        "text": "which contains irrelevant data stored, which will access our model real time and generate some relevant answers on its basis."
+    },
+    {
+        "start": 166.7,
+        "end": 171.7,
+        "text": "So, naturally, these answers, they are going to be more accurate, they are going to be more up to date,"
+    },
+    {
+        "start": 171.7,
+        "end": 174.7,
+        "text": "and they are also going to be more context aware."
+    },
+    {
+        "start": 174.7,
+        "end": 176.7,
+        "text": "Context aware, what does it mean here?"
+    },
+    {
+        "start": 176.7,
+        "end": 178.7,
+        "text": "Suppose, we book the flight, and it got delayed."
+    },
+    {
+        "start": 178.7,
+        "end": 183.7,
+        "text": "So, we have a normal charge, which we will go through the tool, and you will see, why is my flight delayed?"
+    },
+    {
+        "start": 184.7,
+        "end": 187.7,
+        "text": "So, we do not have access to these tools, that we have booked the concy flight."
+    },
+    {
+        "start": 187.7,
+        "end": 188.7,
+        "text": "Who exactly are we?"
+    },
+    {
+        "start": 188.7,
+        "end": 190.7,
+        "text": "What is the flight exactly delayed?"
+    },
+    {
+        "start": 190.7,
+        "end": 191.7,
+        "text": "What is the flight status?"
+    },
+    {
+        "start": 191.7,
+        "end": 195.7,
+        "text": "But the airline, or the website, we have booked the flight."
+    },
+    {
+        "start": 195.7,
+        "end": 198.7,
+        "text": "If there is a RAG based customer support chatbot,"
+    },
+    {
+        "start": 198.7,
+        "end": 201.7,
+        "text": "and we will go directly and ask them, why is my flight delayed?"
+    },
+    {
+        "start": 201.7,
+        "end": 202.7,
+        "text": "And if we are logged in."
+    },
+    {
+        "start": 202.7,
+        "end": 206.7,
+        "text": "So, the agent, we already have relevant information, that we are exactly who is."
+    },
+    {
+        "start": 206.7,
+        "end": 211.7,
+        "text": "We booked the concy flight from the website, the arrival time destination,"
+    },
+    {
+        "start": 211.7,
+        "end": 215.7,
+        "text": "and PNR, all the information is already with our agent,"
+    },
+    {
+        "start": 215.7,
+        "end": 218.7,
+        "text": "and this agent will be able to give us a more specific answer,"
+    },
+    {
+        "start": 218.7,
+        "end": 221.7,
+        "text": "because normal tools, we generate a general response,"
+    },
+    {
+        "start": 221.7,
+        "end": 224.7,
+        "text": "and this is why RAGs are so popular."
+    },
+    {
+        "start": 224.7,
+        "end": 227.7,
+        "text": "So, RAGs are very useful in the industry,"
+    },
+    {
+        "start": 227.7,
+        "end": 230.7,
+        "text": "because they have some shortcomings in the LLMs,"
+    },
+    {
+        "start": 230.7,
+        "end": 232.7,
+        "text": "some of which are weak parts,"
+    },
+    {
+        "start": 232.7,
+        "end": 235.7,
+        "text": "which we try to overcome with the help of RAG."
+    },
+    {
+        "start": 235.7,
+        "end": 237.7,
+        "text": "So, RAGs have a lot of benefits."
+    },
+    {
+        "start": 237.7,
+        "end": 239.7,
+        "text": "First of all, they reduce hallucination."
+    },
+    {
+        "start": 239.7,
+        "end": 242.7,
+        "text": "Also, our LLMs sometimes become overconfident,"
+    },
+    {
+        "start": 242.7,
+        "end": 245.7,
+        "text": "and when they don't know anything,"
+    },
+    {
+        "start": 245.7,
+        "end": 247.7,
+        "text": "so they sometimes make up facts,"
+    },
+    {
+        "start": 247.7,
+        "end": 250.7,
+        "text": "or they produce false information, which we call hallucination."
+    },
+    {
+        "start": 250.7,
+        "end": 253.7,
+        "text": "So, to mitigate these things, we can use RAG architecture."
+    },
+    {
+        "start": 253.7,
+        "end": 255.7,
+        "text": "So, when we use RAGs,"
+    },
+    {
+        "start": 255.7,
+        "end": 258.7,
+        "text": "the responses of our model will be more grounded,"
+    },
+    {
+        "start": 258.7,
+        "end": 261.7,
+        "text": "and they will be based more on real data."
+    },
+    {
+        "start": 261.7,
+        "end": 264.7,
+        "text": "Second benefit of RAGs is that they keep knowledge up to date."
+    },
+    {
+        "start": 264.7,
+        "end": 266.7,
+        "text": "All our LLMs, all our models,"
+    },
+    {
+        "start": 266.7,
+        "end": 269.7,
+        "text": "generally have some knowledge cut-off date."
+    },
+    {
+        "start": 269.7,
+        "end": 271.7,
+        "text": "Knowledge cut-off date means,"
+    },
+    {
+        "start": 271.7,
+        "end": 274.7,
+        "text": "to train the model, the training data is used,"
+    },
+    {
+        "start": 274.7,
+        "end": 276.7,
+        "text": "the training data can be used till date."
+    },
+    {
+        "start": 276.7,
+        "end": 279.7,
+        "text": "The knowledge cut-off is for 30th September 2024."
+    },
+    {
+        "start": 279.7,
+        "end": 282.7,
+        "text": "Which means, our model is not about current events."
+    },
+    {
+        "start": 282.7,
+        "end": 286.7,
+        "text": "So, in such cases, if we want to give access to current events,"
+    },
+    {
+        "start": 286.7,
+        "end": 289.7,
+        "text": "so that we can give with the help of RAGs."
+    },
+    {
+        "start": 289.7,
+        "end": 292.7,
+        "text": "Also, the third benefit is that the RAGs are cost effective."
+    },
+    {
+        "start": 292.7,
+        "end": 294.7,
+        "text": "Generally, if we take some model,"
+    },
+    {
+        "start": 294.7,
+        "end": 297.7,
+        "text": "before RAGs, if we had to give some new data access,"
+    },
+    {
+        "start": 297.7,
+        "end": 299.7,
+        "text": "then we have to train the model,"
+    },
+    {
+        "start": 299.7,
+        "end": 301.7,
+        "text": "or we have to tune it fine,"
+    },
+    {
+        "start": 301.7,
+        "end": 303.7,
+        "text": "which is a very expensive process."
+    },
+    {
+        "start": 303.7,
+        "end": 304.7,
+        "text": "But, with the help of RAGs,"
+    },
+    {
+        "start": 304.7,
+        "end": 307.7,
+        "text": "we can avoid training, fine tuning,"
+    },
+    {
+        "start": 307.7,
+        "end": 311.7,
+        "text": "and directly, we can give data access to the model."
+    },
+    {
+        "start": 311.7,
+        "end": 314.7,
+        "text": "Fourth benefit is that we maintain some level of data privacy."
+    },
+    {
+        "start": 314.7,
+        "end": 317.7,
+        "text": "And this is very useful, especially for enterprise level."
+    },
+    {
+        "start": 317.7,
+        "end": 319.7,
+        "text": "If there is a large level company,"
+    },
+    {
+        "start": 319.7,
+        "end": 322.7,
+        "text": "then they will not want you to internalize your sensitive data access"
+    },
+    {
+        "start": 322.7,
+        "end": 325.7,
+        "text": "or use that data to train the model."
+    },
+    {
+        "start": 325.7,
+        "end": 327.7,
+        "text": "So, in such cases,"
+    },
+    {
+        "start": 327.7,
+        "end": 329.7,
+        "text": "there is no enterprise level company."
+    },
+    {
+        "start": 329.7,
+        "end": 330.7,
+        "text": "In fact, there is no organization."
+    },
+    {
+        "start": 330.7,
+        "end": 332.7,
+        "text": "The privacy of their data is maintained."
+    },
+    {
+        "start": 332.7,
+        "end": 334.7,
+        "text": "They don't want to train them."
+    },
+    {
+        "start": 334.7,
+        "end": 336.7,
+        "text": "So, they don't want to give the data access to the model."
+    },
+    {
+        "start": 336.7,
+        "end": 339.7,
+        "text": "In fact, RAGs work in the way the architecture works."
+    },
+    {
+        "start": 339.7,
+        "end": 341.7,
+        "text": "The pipeline works in the way they work."
+    },
+    {
+        "start": 341.7,
+        "end": 345.7,
+        "text": "Our model is not able to access the entire database at one time."
+    },
+    {
+        "start": 345.7,
+        "end": 347.7,
+        "text": "Whatever is related to it,"
+    },
+    {
+        "start": 347.7,
+        "end": 350.7,
+        "text": "the specific parts of the related database"
+    },
+    {
+        "start": 350.7,
+        "end": 352.7,
+        "text": "can access our model."
+    },
+    {
+        "start": 352.7,
+        "end": 356.7,
+        "text": "That is how organizations don't expose our sensitive data."
+    },
+    {
+        "start": 356.7,
+        "end": 358.7,
+        "text": "Now, let's understand how does RAG work?"
+    },
+    {
+        "start": 358.7,
+        "end": 360.7,
+        "text": "What is the complete RAG pipeline?"
+    },
+    {
+        "start": 360.7,
+        "end": 362.7,
+        "text": "Now, we already know how a normal LLM works."
+    },
+    {
+        "start": 362.7,
+        "end": 364.7,
+        "text": "We have users who query something."
+    },
+    {
+        "start": 364.7,
+        "end": 367.7,
+        "text": "On the basis of that, our model is going to generate some response."
+    },
+    {
+        "start": 367.7,
+        "end": 369.7,
+        "text": "Now, let's talk about the RAG pipeline."
+    },
+    {
+        "start": 369.7,
+        "end": 371.7,
+        "text": "How RAG works?"
+    },
+    {
+        "start": 371.7,
+        "end": 373.7,
+        "text": "The two main components of RAG pipeline"
+    },
+    {
+        "start": 373.7,
+        "end": 375.7,
+        "text": "First is called the ingestion pipeline."
+    },
+    {
+        "start": 375.7,
+        "end": 377.7,
+        "text": "Second is called the retrieval pipeline."
+    },
+    {
+        "start": 377.7,
+        "end": 378.7,
+        "text": "These are scary words,"
+    },
+    {
+        "start": 378.7,
+        "end": 380.7,
+        "text": "but the concept is actually very simple."
+    },
+    {
+        "start": 380.7,
+        "end": 383.7,
+        "text": "First of all, let's talk about the ingestion pipeline."
+    },
+    {
+        "start": 383.7,
+        "end": 385.7,
+        "text": "The ingestion pipeline basically means"
+    },
+    {
+        "start": 385.7,
+        "end": 388.7,
+        "text": "how we are going to prepare our open book for our students."
+    },
+    {
+        "start": 388.7,
+        "end": 391.7,
+        "text": "That is the data which will give access to the model."
+    },
+    {
+        "start": 391.7,
+        "end": 392.7,
+        "text": "How will we prepare it?"
+    },
+    {
+        "start": 392.7,
+        "end": 394.7,
+        "text": "First of all, we get all the data."
+    },
+    {
+        "start": 394.7,
+        "end": 395.7,
+        "text": "So, the data can be something."
+    },
+    {
+        "start": 395.7,
+        "end": 398.7,
+        "text": "It could be PDFs, simple documents, Excel files."
+    },
+    {
+        "start": 398.7,
+        "end": 400.7,
+        "text": "It could be an entire website."
+    },
+    {
+        "start": 400.7,
+        "end": 404.7,
+        "text": "And it could be the entire company's internal database."
+    },
+    {
+        "start": 404.7,
+        "end": 407.7,
+        "text": "So, whatever our data set is, we extract the useful data from there."
+    },
+    {
+        "start": 407.7,
+        "end": 410.7,
+        "text": "And then we split this data into chunks."
+    },
+    {
+        "start": 410.7,
+        "end": 412.7,
+        "text": "So, we don't process the entire data."
+    },
+    {
+        "start": 412.7,
+        "end": 415.7,
+        "text": "We divide it into small parts, which are called chunks."
+    },
+    {
+        "start": 415.7,
+        "end": 417.7,
+        "text": "Once we have all the chunks,"
+    },
+    {
+        "start": 417.7,
+        "end": 421.7,
+        "text": "then we are going to convert these chunks into embeddings."
+    },
+    {
+        "start": 421.7,
+        "end": 422.7,
+        "text": "What are the embeddings?"
+    },
+    {
+        "start": 422.7,
+        "end": 424.7,
+        "text": "Basically, all our systems and models"
+    },
+    {
+        "start": 424.7,
+        "end": 426.7,
+        "text": "cannot process text."
+    },
+    {
+        "start": 426.7,
+        "end": 428.7,
+        "text": "They can only process numbers."
+    },
+    {
+        "start": 428.7,
+        "end": 432.7,
+        "text": "That is why we have to convert the text into the numbers."
+    },
+    {
+        "start": 432.7,
+        "end": 435.7,
+        "text": "And for that conversion, we use some embedding API"
+    },
+    {
+        "start": 435.7,
+        "end": 436.7,
+        "text": "and some embedding model."
+    },
+    {
+        "start": 436.7,
+        "end": 439.7,
+        "text": "So, many different models are available in the industry."
+    },
+    {
+        "start": 439.7,
+        "end": 443.7,
+        "text": "So, for each separate chunk, we create a separate embedding."
+    },
+    {
+        "start": 443.7,
+        "end": 446.7,
+        "text": "In embedding terms, we can also call it a vector embedding,"
+    },
+    {
+        "start": 446.7,
+        "end": 449.7,
+        "text": "because this will basically be a vector of numbers,"
+    },
+    {
+        "start": 449.7,
+        "end": 451.7,
+        "text": "which represent each chunk."
+    },
+    {
+        "start": 451.7,
+        "end": 453.7,
+        "text": "As we have all the embeddings,"
+    },
+    {
+        "start": 453.7,
+        "end": 457.7,
+        "text": "the next step will be to store them in a vector database."
+    },
+    {
+        "start": 457.7,
+        "end": 460.7,
+        "text": "Vector database is different from a normal database."
+    },
+    {
+        "start": 460.7,
+        "end": 462.7,
+        "text": "This vector database is called vector database,"
+    },
+    {
+        "start": 462.7,
+        "end": 464.7,
+        "text": "because it stores embeddings."
+    },
+    {
+        "start": 464.7,
+        "end": 466.7,
+        "text": "But this is a special database."
+    },
+    {
+        "start": 466.7,
+        "end": 468.7,
+        "text": "Our normal database is MongoDB,"
+    },
+    {
+        "start": 468.7,
+        "end": 470.7,
+        "text": "like MySQL."
+    },
+    {
+        "start": 470.7,
+        "end": 472.7,
+        "text": "We can search keywords in all these databases."
+    },
+    {
+        "start": 472.7,
+        "end": 476.7,
+        "text": "Let's suppose, I have some medical records"
+    },
+    {
+        "start": 476.7,
+        "end": 478.7,
+        "text": "that are stored in my database."
+    },
+    {
+        "start": 478.7,
+        "end": 480.7,
+        "text": "If I want to search for them,"
+    },
+    {
+        "start": 480.7,
+        "end": 482.7,
+        "text": "heart attack symptoms."
+    },
+    {
+        "start": 482.7,
+        "end": 484.7,
+        "text": "So, from my database,"
+    },
+    {
+        "start": 484.7,
+        "end": 486.7,
+        "text": "the documents will be mentioned in the keywords,"
+    },
+    {
+        "start": 486.7,
+        "end": 488.7,
+        "text": "which will be the heart attack symptoms."
+    },
+    {
+        "start": 488.7,
+        "end": 490.7,
+        "text": "These three keywords will be mentioned."
+    },
+    {
+        "start": 490.7,
+        "end": 492.7,
+        "text": "The same database will be searched."
+    },
+    {
+        "start": 492.7,
+        "end": 494.7,
+        "text": "But, vector databases are special,"
+    },
+    {
+        "start": 494.7,
+        "end": 496.7,
+        "text": "because we can search them in semantics."
+    },
+    {
+        "start": 496.7,
+        "end": 498.7,
+        "text": "Semantics basically means meaning based search."
+    },
+    {
+        "start": 498.7,
+        "end": 500.7,
+        "text": "Let's suppose, in my vector database,"
+    },
+    {
+        "start": 500.7,
+        "end": 503.7,
+        "text": "I have some documents related to cardiac arrest."
+    },
+    {
+        "start": 503.7,
+        "end": 505.7,
+        "text": "The search I have here is heart attack symptoms"
+    },
+    {
+        "start": 505.7,
+        "end": 507.7,
+        "text": "and cardiac arrest."
+    },
+    {
+        "start": 507.7,
+        "end": 509.7,
+        "text": "There is no keyword match in both of them."
+    },
+    {
+        "start": 509.7,
+        "end": 511.7,
+        "text": "But, the meaning is similar."
+    },
+    {
+        "start": 511.7,
+        "end": 513.7,
+        "text": "So, this particular document will be returned"
+    },
+    {
+        "start": 513.7,
+        "end": 515.7,
+        "text": "in this result,"
+    },
+    {
+        "start": 515.7,
+        "end": 517.7,
+        "text": "which will not be returned in a normal database."
+    },
+    {
+        "start": 517.7,
+        "end": 519.7,
+        "text": "So, this is how we create our vector database"
+    },
+    {
+        "start": 519.7,
+        "end": 521.7,
+        "text": "and our knowledge base,"
+    },
+    {
+        "start": 521.7,
+        "end": 523.7,
+        "text": "which we store in our embeddings,"
+    },
+    {
+        "start": 523.7,
+        "end": 525.7,
+        "text": "and document chunks."
+    },
+    {
+        "start": 525.7,
+        "end": 527.7,
+        "text": "And this entire pipeline and process"
+    },
+    {
+        "start": 527.7,
+        "end": 529.7,
+        "text": "is called the data ingestion pipeline."
+    },
+    {
+        "start": 529.7,
+        "end": 531.7,
+        "text": "This is our second pipeline,"
+    },
+    {
+        "start": 531.7,
+        "end": 534.7,
+        "text": "which is called the retrieval pipeline."
+    },
+    {
+        "start": 534.7,
+        "end": 536.7,
+        "text": "What is the retrieval pipeline?"
+    },
+    {
+        "start": 536.7,
+        "end": 538.7,
+        "text": "This is the first step."
+    },
+    {
+        "start": 538.7,
+        "end": 541.7,
+        "text": "The user in the first step will create a query."
+    },
+    {
+        "start": 541.7,
+        "end": 544.7,
+        "text": "Now, we have to create the query in embeddings."
+    },
+    {
+        "start": 545.7,
+        "end": 548.7,
+        "text": "So, for that, we used the embedding API in the ingestion."
+    },
+    {
+        "start": 548.7,
+        "end": 550.7,
+        "text": "We will use it here."
+    },
+    {
+        "start": 550.7,
+        "end": 552.7,
+        "text": "And we will create the embedding."
+    },
+    {
+        "start": 552.7,
+        "end": 554.7,
+        "text": "Once our first step is completed,"
+    },
+    {
+        "start": 554.7,
+        "end": 557.7,
+        "text": "then comes the second step, which is called the retrieval step."
+    },
+    {
+        "start": 557.7,
+        "end": 559.7,
+        "text": "What is the retrieval step?"
+    },
+    {
+        "start": 559.7,
+        "end": 561.7,
+        "text": "Based on the query embedding,"
+    },
+    {
+        "start": 561.7,
+        "end": 564.7,
+        "text": "we match the query with documents"
+    },
+    {
+        "start": 564.7,
+        "end": 566.7,
+        "text": "in our vector database."
+    },
+    {
+        "start": 566.7,
+        "end": 569.7,
+        "text": "So, if the query is related to heart attack symptoms,"
+    },
+    {
+        "start": 569.7,
+        "end": 572.7,
+        "text": "we are going to extract cardiac arrest"
+    },
+    {
+        "start": 572.7,
+        "end": 574.7,
+        "text": "similar documents from the vector database."
+    },
+    {
+        "start": 574.7,
+        "end": 576.7,
+        "text": "So, the more we extract documents,"
+    },
+    {
+        "start": 576.7,
+        "end": 578.7,
+        "text": "for that we use semantic search"
+    },
+    {
+        "start": 578.7,
+        "end": 580.7,
+        "text": "or similarity search."
+    },
+    {
+        "start": 580.7,
+        "end": 582.7,
+        "text": "All the ranked documents will come to us."
+    },
+    {
+        "start": 582.7,
+        "end": 584.7,
+        "text": "So, what we have done with database"
+    },
+    {
+        "start": 584.7,
+        "end": 588.7,
+        "text": "is to extract some particular relevant information."
+    },
+    {
+        "start": 588.7,
+        "end": 590.7,
+        "text": "And this extracted information,"
+    },
+    {
+        "start": 590.7,
+        "end": 592.7,
+        "text": "let us call it our context."
+    },
+    {
+        "start": 592.7,
+        "end": 594.7,
+        "text": "Now, this context,"
+    },
+    {
+        "start": 594.7,
+        "end": 596.7,
+        "text": "we will pass our model."
+    },
+    {
+        "start": 596.7,
+        "end": 598.7,
+        "text": "So, now comes the third step,"
+    },
+    {
+        "start": 598.7,
+        "end": 600.7,
+        "text": "which is called augmentation."
+    },
+    {
+        "start": 600.7,
+        "end": 602.7,
+        "text": "So, instead of a simple query,"
+    },
+    {
+        "start": 602.7,
+        "end": 604.7,
+        "text": "we are going to pass an entire prompt to the model."
+    },
+    {
+        "start": 604.7,
+        "end": 606.7,
+        "text": "In the prompt, there are two parts."
+    },
+    {
+        "start": 606.7,
+        "end": 608.7,
+        "text": "First, we will keep the original query."
+    },
+    {
+        "start": 608.7,
+        "end": 612.7,
+        "text": "And we are going to add the context that we have now."
+    },
+    {
+        "start": 612.7,
+        "end": 614.7,
+        "text": "So, our prompt is created."
+    },
+    {
+        "start": 614.7,
+        "end": 616.7,
+        "text": "It means augmentation."
+    },
+    {
+        "start": 616.7,
+        "end": 618.7,
+        "text": "And then we pass it to the LLM."
+    },
+    {
+        "start": 618.7,
+        "end": 620.7,
+        "text": "And after that, we have our final step,"
+    },
+    {
+        "start": 620.7,
+        "end": 622.7,
+        "text": "which is called generation."
+    },
+    {
+        "start": 622.7,
+        "end": 624.7,
+        "text": "So, LLM finally will generate some answer."
+    },
+    {
+        "start": 624.7,
+        "end": 626.7,
+        "text": "And we return this answer to the user."
+    },
+    {
+        "start": 626.7,
+        "end": 628.7,
+        "text": "So, this is why rags are called"
+    },
+    {
+        "start": 628.7,
+        "end": 630.7,
+        "text": "retrieval-augmented-generation."
+    },
+    {
+        "start": 630.7,
+        "end": 632.7,
+        "text": "Generation, why?"
+    },
+    {
+        "start": 632.7,
+        "end": 634.7,
+        "text": "Because rags also generate some answer to the answer."
+    },
+    {
+        "start": 634.7,
+        "end": 638.7,
+        "text": "And this generation is not simple."
+    },
+    {
+        "start": 638.7,
+        "end": 640.7,
+        "text": "This is retrieval-augmented."
+    },
+    {
+        "start": 640.7,
+        "end": 642.7,
+        "text": "So, the first retrieval is"
+    },
+    {
+        "start": 642.7,
+        "end": 644.7,
+        "text": "and then we augment our original query."
+    },
+    {
+        "start": 644.7,
+        "end": 648.7,
+        "text": "That is why the generation is retrieval-augmented-generation-in-rags."
+    },
+    {
+        "start": 648.7,
+        "end": 652.7,
+        "text": "Now, let's talk about some of the technical implementations."
+    },
+    {
+        "start": 652.7,
+        "end": 654.7,
+        "text": "Now, three things matter a lot when we implement this pipeline."
+    },
+    {
+        "start": 654.7,
+        "end": 656.7,
+        "text": "First, being the chunking strategy we are using."
+    },
+    {
+        "start": 656.7,
+        "end": 658.7,
+        "text": "Second, being the embedding model"
+    },
+    {
+        "start": 658.7,
+        "end": 660.7,
+        "text": "and third, being the vector database we have."
+    },
+    {
+        "start": 660.7,
+        "end": 662.7,
+        "text": "If we talk about chunking strategies,"
+    },
+    {
+        "start": 662.7,
+        "end": 664.7,
+        "text": "there are a lot of different types of chunking."
+    },
+    {
+        "start": 664.7,
+        "end": 666.7,
+        "text": "First, is called fixed size chunking,"
+    },
+    {
+        "start": 666.7,
+        "end": 670.7,
+        "text": "where we split the text into fixed size chunks."
+    },
+    {
+        "start": 670.7,
+        "end": 674.7,
+        "text": "For example, we are creating a new chunk after every 500 tokens."
+    },
+    {
+        "start": 674.7,
+        "end": 676.7,
+        "text": "So, this is very simple to implement,"
+    },
+    {
+        "start": 676.7,
+        "end": 678.7,
+        "text": "but it actually has a lot of drawbacks."
+    },
+    {
+        "start": 678.7,
+        "end": 682.7,
+        "text": "The most popular drawback being that it can break our context mid-sentence."
+    },
+    {
+        "start": 682.7,
+        "end": 684.7,
+        "text": "Next is hierarchical chunking,"
+    },
+    {
+        "start": 684.7,
+        "end": 686.7,
+        "text": "on the basis of different sections"
+    },
+    {
+        "start": 686.7,
+        "end": 688.7,
+        "text": "or we create chunks for every paragraph"
+    },
+    {
+        "start": 688.7,
+        "end": 690.7,
+        "text": "or we create chunks for every sentences."
+    },
+    {
+        "start": 690.7,
+        "end": 692.7,
+        "text": "So, this is more complex to implement,"
+    },
+    {
+        "start": 692.7,
+        "end": 694.7,
+        "text": "but it's actually very popular for production-level systems."
+    },
+    {
+        "start": 694.7,
+        "end": 696.7,
+        "text": "Third, is called semantic chunking."
+    },
+    {
+        "start": 696.7,
+        "end": 698.7,
+        "text": "So, in semantic chunking,"
+    },
+    {
+        "start": 698.7,
+        "end": 700.7,
+        "text": "we create chunks on the basis of meaning."
+    },
+    {
+        "start": 700.7,
+        "end": 702.7,
+        "text": "So, we can create a new chunk whenever"
+    },
+    {
+        "start": 702.7,
+        "end": 704.7,
+        "text": "there's a new topic which emerges in the documents."
+    },
+    {
+        "start": 704.7,
+        "end": 706.7,
+        "text": "So, semantic chunking is actually a slower process,"
+    },
+    {
+        "start": 706.7,
+        "end": 708.7,
+        "text": "but it produces high-quality chunks."
+    },
+    {
+        "start": 708.7,
+        "end": 712.7,
+        "text": "So, there are a lot more chunking strategies that exist"
+    },
+    {
+        "start": 712.7,
+        "end": 714.7,
+        "text": "and if we want to implement chunking,"
+    },
+    {
+        "start": 714.7,
+        "end": 716.7,
+        "text": "so one of the most popular libraries include"
+    },
+    {
+        "start": 716.7,
+        "end": 718.7,
+        "text": "Langchain, Lama, Index and Hastag."
+    },
+    {
+        "start": 718.7,
+        "end": 720.7,
+        "text": "Secondly, for creating embeddings,"
+    },
+    {
+        "start": 720.7,
+        "end": 722.7,
+        "text": "we have multiple popular embedding models"
+    },
+    {
+        "start": 722.7,
+        "end": 724.7,
+        "text": "which include OpenAI's text embeddings three."
+    },
+    {
+        "start": 724.7,
+        "end": 726.7,
+        "text": "We have Gemini embeddings."
+    },
+    {
+        "start": 726.7,
+        "end": 728.7,
+        "text": "In the hugging phase ecosystem,"
+    },
+    {
+        "start": 728.7,
+        "end": 730.7,
+        "text": "we also have sentence transformers that we can use."
+    },
+    {
+        "start": 730.7,
+        "end": 732.7,
+        "text": "If we talk about vector databases,"
+    },
+    {
+        "start": 732.7,
+        "end": 734.7,
+        "text": "we have a lot of popular options."
+    },
+    {
+        "start": 734.7,
+        "end": 736.7,
+        "text": "We have ChromaDB, we have FICE,"
+    },
+    {
+        "start": 736.7,
+        "end": 738.7,
+        "text": "we have Pinecon, we have Elasticsearch"
+    },
+    {
+        "start": 738.7,
+        "end": 740.7,
+        "text": "and many more vector databases which are available to us."
+    },
+    {
+        "start": 740.7,
+        "end": 742.7,
+        "text": "Next, let's talk about seven of the most relevant"
+    },
+    {
+        "start": 742.7,
+        "end": 746.7,
+        "text": "drag architectures and use cases in the industry."
+    },
+    {
+        "start": 746.7,
+        "end": 748.7,
+        "text": "First is the naive or the standard drag."
+    },
+    {
+        "start": 748.7,
+        "end": 750.7,
+        "text": "It is the same architecture that we have discussed right now."
+    },
+    {
+        "start": 750.7,
+        "end": 752.7,
+        "text": "So, in this architecture,"
+    },
+    {
+        "start": 752.7,
+        "end": 754.7,
+        "text": "we have a user query coming in."
+    },
+    {
+        "start": 754.7,
+        "end": 756.7,
+        "text": "We convert the query into embeddings"
+    },
+    {
+        "start": 756.7,
+        "end": 758.7,
+        "text": "and then we retrieve the top chunks which becomes the context."
+    },
+    {
+        "start": 758.7,
+        "end": 760.7,
+        "text": "We add it to the prompt"
+    },
+    {
+        "start": 760.7,
+        "end": 762.7,
+        "text": "and then the model generates some response for us."
+    },
+    {
+        "start": 762.7,
+        "end": 764.7,
+        "text": "So, this is a standard process that happens"
+    },
+    {
+        "start": 764.7,
+        "end": 766.7,
+        "text": "in this type of architecture is actually"
+    },
+    {
+        "start": 766.7,
+        "end": 768.7,
+        "text": "a low complexity architecture."
+    },
+    {
+        "start": 768.7,
+        "end": 772.7,
+        "text": "This is highly suitable for creating FAQs for any particular website"
+    },
+    {
+        "start": 772.7,
+        "end": 774.7,
+        "text": "or for creating simple support chatbots"
+    },
+    {
+        "start": 774.7,
+        "end": 776.7,
+        "text": "with clean documentation."
+    },
+    {
+        "start": 776.7,
+        "end": 778.7,
+        "text": "Second is called a hybrid drag."
+    },
+    {
+        "start": 778.7,
+        "end": 780.7,
+        "text": "So, in a standard drag, we have a pure vector search that happens"
+    },
+    {
+        "start": 780.7,
+        "end": 784.7,
+        "text": "which is great for meaning but weak for exact matches like IDs,"
+    },
+    {
+        "start": 784.7,
+        "end": 786.7,
+        "text": "like names or some industry specific terms."
+    },
+    {
+        "start": 786.7,
+        "end": 789.7,
+        "text": "So, what hybrid drag does is it combines vector search"
+    },
+    {
+        "start": 789.7,
+        "end": 791.7,
+        "text": "and keyword search to get a best of both."
+    },
+    {
+        "start": 791.7,
+        "end": 794.7,
+        "text": "So, hybrid drag is best for enterprise-level search"
+    },
+    {
+        "start": 794.7,
+        "end": 796.7,
+        "text": "and even for e-commerce searches."
+    },
+    {
+        "start": 796.7,
+        "end": 798.7,
+        "text": "In fact, in production-level systems,"
+    },
+    {
+        "start": 798.7,
+        "end": 802.7,
+        "text": "hybrid search is a very common type of drag architecture that we get to see."
+    },
+    {
+        "start": 802.7,
+        "end": 804.7,
+        "text": "Third is called a rag with memory."
+    },
+    {
+        "start": 804.7,
+        "end": 806.7,
+        "text": "So, a standard drag, it does not store past conversations."
+    },
+    {
+        "start": 806.7,
+        "end": 809.7,
+        "text": "So, if a user asks, can you explain more about it?"
+    },
+    {
+        "start": 809.7,
+        "end": 813.7,
+        "text": "The simple of the standard drag will not understand what exactly is it."
+    },
+    {
+        "start": 813.7,
+        "end": 815.7,
+        "text": "So, the drag needs to maintain some sort of history"
+    },
+    {
+        "start": 815.7,
+        "end": 817.7,
+        "text": "to remember past conversations"
+    },
+    {
+        "start": 817.7,
+        "end": 819.7,
+        "text": "and that is where rag with memory comes in."
+    },
+    {
+        "start": 819.7,
+        "end": 822.7,
+        "text": "So, what it does is it creates a separate memory layer"
+    },
+    {
+        "start": 822.7,
+        "end": 824.7,
+        "text": "on top of the existing architecture"
+    },
+    {
+        "start": 824.7,
+        "end": 826.7,
+        "text": "to maintain a running thread of the conversation."
+    },
+    {
+        "start": 826.7,
+        "end": 829.7,
+        "text": "And this type of rag architecture is great for creating support,"
+    },
+    {
+        "start": 829.7,
+        "end": 830.7,
+        "text": "assistance and chatbots."
+    },
+    {
+        "start": 830.7,
+        "end": 831.7,
+        "text": "Fourth is the graph rag."
+    },
+    {
+        "start": 831.7,
+        "end": 835.7,
+        "text": "So, in a standard drag, it is treated as independent chunks."
+    },
+    {
+        "start": 835.7,
+        "end": 838.7,
+        "text": "So, it becomes very difficult to track the relationship between entities."
+    },
+    {
+        "start": 838.7,
+        "end": 841.7,
+        "text": "So, graph rag can, then what do we do?"
+    },
+    {
+        "start": 841.7,
+        "end": 844.7,
+        "text": "We preserve the relationships among different documents,"
+    },
+    {
+        "start": 844.7,
+        "end": 847.7,
+        "text": "among different chunks because we structure our data"
+    },
+    {
+        "start": 847.7,
+        "end": 850.7,
+        "text": "in the form of a knowledge graph or in the form of a graph."
+    },
+    {
+        "start": 850.7,
+        "end": 852.7,
+        "text": "So, if we have already learned about graph data,"
+    },
+    {
+        "start": 852.7,
+        "end": 854.7,
+        "text": "structure and data structures and algorithms,"
+    },
+    {
+        "start": 854.7,
+        "end": 856.7,
+        "text": "or if we have used databases like Neo4j,"
+    },
+    {
+        "start": 856.7,
+        "end": 858.7,
+        "text": "so it is the same concept here."
+    },
+    {
+        "start": 858.7,
+        "end": 860.7,
+        "text": "So, here basically, our different entities"
+    },
+    {
+        "start": 860.7,
+        "end": 862.7,
+        "text": "with the data, they become the node for the graph"
+    },
+    {
+        "start": 862.7,
+        "end": 864.7,
+        "text": "and the edges of the graph,"
+    },
+    {
+        "start": 864.7,
+        "end": 867.7,
+        "text": "they represent the relationship between these entities."
+    },
+    {
+        "start": 867.7,
+        "end": 868.7,
+        "text": "So, graph rag is a complex architecture,"
+    },
+    {
+        "start": 868.7,
+        "end": 870.7,
+        "text": "but it's suitable for fraud detection."
+    },
+    {
+        "start": 870.7,
+        "end": 871.7,
+        "text": "It's suitable for legal domain."
+    },
+    {
+        "start": 871.7,
+        "end": 873.7,
+        "text": "It's suitable even for research."
+    },
+    {
+        "start": 873.7,
+        "end": 875.7,
+        "text": "Basically, this type of architecture"
+    },
+    {
+        "start": 875.7,
+        "end": 877.7,
+        "text": "is suitable for knowledge heavy systems."
+    },
+    {
+        "start": 877.7,
+        "end": 880.7,
+        "text": "So, say systems just can, there are a lot of terms."
+    },
+    {
+        "start": 880.7,
+        "end": 883.7,
+        "text": "There are a lot of things which are interrelated with each other."
+    },
+    {
+        "start": 883.7,
+        "end": 885.7,
+        "text": "Fifth architecture is called agentic rag."
+    },
+    {
+        "start": 885.7,
+        "end": 887.7,
+        "text": "Now, there are some user queries"
+    },
+    {
+        "start": 887.7,
+        "end": 889.7,
+        "text": "that can't be resolved with a single retrieval"
+    },
+    {
+        "start": 889.7,
+        "end": 890.7,
+        "text": "or a single generation."
+    },
+    {
+        "start": 890.7,
+        "end": 892.7,
+        "text": "For example, there is a user who asks,"
+    },
+    {
+        "start": 892.7,
+        "end": 895.7,
+        "text": "can you explain the price hike of gold in 2025"
+    },
+    {
+        "start": 895.7,
+        "end": 896.7,
+        "text": "and compare with other metals?"
+    },
+    {
+        "start": 896.7,
+        "end": 900.7,
+        "text": "Now, this single query cannot be resolved with a single retrieval"
+    },
+    {
+        "start": 900.7,
+        "end": 903.7,
+        "text": "or cannot be resolved well with a single retrieval."
+    },
+    {
+        "start": 903.7,
+        "end": 906.7,
+        "text": "So, the system needs to break down this query into multiple parts."
+    },
+    {
+        "start": 906.7,
+        "end": 908.7,
+        "text": "First of all, we have to figure out"
+    },
+    {
+        "start": 908.7,
+        "end": 911.7,
+        "text": "that when was this price hike in 2025?"
+    },
+    {
+        "start": 911.7,
+        "end": 914.7,
+        "text": "In addition, it needs to figure out the reason behind it."
+    },
+    {
+        "start": 914.7,
+        "end": 917.7,
+        "text": "Plus, it also needs to compare it with other metals."
+    },
+    {
+        "start": 917.7,
+        "end": 920.7,
+        "text": "So, basically, we now have a set of multiple queries."
+    },
+    {
+        "start": 920.7,
+        "end": 922.7,
+        "text": "We need multiple retrievals."
+    },
+    {
+        "start": 922.7,
+        "end": 926.7,
+        "text": "And in addition, the system will also need access to some additional tools,"
+    },
+    {
+        "start": 926.7,
+        "end": 929.7,
+        "text": "such as web search, finance, and API."
+    },
+    {
+        "start": 929.7,
+        "end": 933.7,
+        "text": "So, in this way, the system can be built with the help of agentic rag."
+    },
+    {
+        "start": 933.7,
+        "end": 936.7,
+        "text": "Agentic rag, when we talk about the systems are multi-step."
+    },
+    {
+        "start": 936.7,
+        "end": 938.7,
+        "text": "There are multiple retrievals involved."
+    },
+    {
+        "start": 938.7,
+        "end": 942.7,
+        "text": "And in addition, the system needs to have some level of autonomy for completing the task."
+    },
+    {
+        "start": 942.7,
+        "end": 944.7,
+        "text": "Next is called the multi-modal rag."
+    },
+    {
+        "start": 944.7,
+        "end": 946.7,
+        "text": "Generally, the standard rags that we have,"
+    },
+    {
+        "start": 946.7,
+        "end": 948.7,
+        "text": "they only work with textual data."
+    },
+    {
+        "start": 948.7,
+        "end": 950.7,
+        "text": "But data can be in any form."
+    },
+    {
+        "start": 950.7,
+        "end": 952.7,
+        "text": "So, multi-modal rag is able to process data,"
+    },
+    {
+        "start": 952.7,
+        "end": 956.7,
+        "text": "which is in the form of text, which is in the form of videos, images, and even audios."
+    },
+    {
+        "start": 956.7,
+        "end": 960.7,
+        "text": "So, this type of rag architecture has great use cases in the medical industry"
+    },
+    {
+        "start": 960.7,
+        "end": 962.7,
+        "text": "where we have x-rays, where we have reports,"
+    },
+    {
+        "start": 962.7,
+        "end": 964.7,
+        "text": "and also in surveillance and security."
+    },
+    {
+        "start": 964.7,
+        "end": 968.7,
+        "text": "So, finally, we have the self-rag, or the self-reflective rag."
+    },
+    {
+        "start": 968.7,
+        "end": 972.7,
+        "text": "Now, this rag architecture does not generate the final output in the first time."
+    },
+    {
+        "start": 972.7,
+        "end": 974.7,
+        "text": "But in the first time, the response generates,"
+    },
+    {
+        "start": 974.7,
+        "end": 976.7,
+        "text": "that is called the draft response."
+    },
+    {
+        "start": 976.7,
+        "end": 978.7,
+        "text": "And what this type of rag architecture does is,"
+    },
+    {
+        "start": 978.7,
+        "end": 981.7,
+        "text": "this draft response is first analyzed,"
+    },
+    {
+        "start": 981.7,
+        "end": 982.7,
+        "text": "first it critiques itself,"
+    },
+    {
+        "start": 982.7,
+        "end": 984.7,
+        "text": "that if that response is good enough,"
+    },
+    {
+        "start": 984.7,
+        "end": 986.7,
+        "text": "or if there is any information to figure out,"
+    },
+    {
+        "start": 986.7,
+        "end": 988.7,
+        "text": "or to search, it is not necessary."
+    },
+    {
+        "start": 988.7,
+        "end": 989.7,
+        "text": "So, what happens to it?"
+    },
+    {
+        "start": 989.7,
+        "end": 992.7,
+        "text": "This rag is able to improve the response by analyzing it beforehand."
+    },
+    {
+        "start": 992.7,
+        "end": 995.7,
+        "text": "And this type of rag architecture is great for industries, which are research heavy,"
+    },
+    {
+        "start": 995.7,
+        "end": 997.7,
+        "text": "or which have strong regulations."
+    },
+    {
+        "start": 997.7,
+        "end": 1000.7,
+        "text": "Also, there are more types of rag architectures that exist."
+    },
+    {
+        "start": 1000.7,
+        "end": 1003.7,
+        "text": "So, I have included some of them in a PDF documentation,"
+    },
+    {
+        "start": 1003.7,
+        "end": 1005.7,
+        "text": "which will link up in the description box."
+    },
+    {
+        "start": 1005.7,
+        "end": 1007.7,
+        "text": "And there will be a link in the description box."
+    },
+    {
+        "start": 1007.7,
+        "end": 1010.7,
+        "text": "And generally, instead of using stand-alone architectures,"
+    },
+    {
+        "start": 1010.7,
+        "end": 1014.7,
+        "text": "what happens is, the production level of multiple architectures is also combined."
+    },
+    {
+        "start": 1014.7,
+        "end": 1018.7,
+        "text": "So, that is also a practice that helps improve the performance of the systems."
+    },
+    {
+        "start": 1018.7,
+        "end": 1020.7,
+        "text": "So, I hope that from today's session,"
+    },
+    {
+        "start": 1020.7,
+        "end": 1023.7,
+        "text": "we will get to know about this rag in a complete detail."
+    },
+    {
+        "start": 1023.7,
+        "end": 1026.7,
+        "text": "And I will clearly understand that the rag is exactly what it is."
+    },
+    {
+        "start": 1026.7,
+        "end": 1028.7,
+        "text": "Why is rag so popular?"
+    },
+    {
+        "start": 1028.7,
+        "end": 1032.7,
+        "text": "And what are the popular rag architectures that exist in the industry?"
+    },
+    {
+        "start": 1032.7,
+        "end": 1035.7,
+        "text": "This is about, if you have any doubts related to rag, or AI,"
+    },
+    {
+        "start": 1035.7,
+        "end": 1038.7,
+        "text": "or if you need a complete tutorial to implement rag using Python,"
+    },
+    {
+        "start": 1038.7,
+        "end": 1040.7,
+        "text": "you can let me know in the comments."
+    },
+    {
+        "start": 1040.7,
+        "end": 1041.7,
+        "text": "For today, we will meet in a session,"
+    },
+    {
+        "start": 1041.7,
+        "end": 1043.7,
+        "text": "till then keep learning and keep exploring."
+    }
+]

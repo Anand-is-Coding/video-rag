@@ -104,6 +104,11 @@ class IndexBuilder:
         # Step 2 - Convert documents into nodes
         nodes = self.node_parser.parse(documents)
 
+        print("=" * 60)
+        print(f"Documents Loaded : {len(documents)}")
+        print(f"Semantic Nodes   : {len(nodes)}")
+        print("=" * 60)
+
         # Step 3 - Build Vector Index
         index = self.build(nodes)
 
