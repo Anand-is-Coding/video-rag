@@ -7,6 +7,11 @@ from app.ingestion.transcribe import VideoTranscriber
 from app.generation.heygen_generator import HeyGenGenerator
 from app.animation.hyperframes_generator import HyperFramesGenerator
 from app.animation.hyperframes_client import HyperFramesClient
+from app.animation.scene_splitter import SceneSplitter
+from app.animation.scene_designer import SceneDesigner
+from app.animation.multi_scene_generator import MultiSceneGenerator
+from app.animation.multi_scene_renderer import MultiSceneRenderer
+from app.animation.video_merger import VideoMerger
 from app.rag.transcript_to_merged import TranscriptToMergedConverter
 from app.rag.index_builder import IndexBuilder
 
@@ -119,28 +124,46 @@ def main():
 
     # --------------------------------------------------
     # STEP 6
-    # Generate HyperFrames HTML
+    # Split Script into Scenes & Design Storyboards
     # --------------------------------------------------
 
-    hf = HyperFramesGenerator()
+    splitter = SceneSplitter()
+    scenes = splitter.split("outputs/heygen_script.txt")
+    print(f"[OK] Script Split into {len(scenes)} Scenes")
 
-    hf.generate(heygen_script)
-
-    print("[OK] HyperFrames HTML Generated")
+    designer = SceneDesigner()
+    for scene in scenes:
+        try:
+            sb = designer.design(scene["text"])
+            scene["storyboard"] = sb
+        except Exception:
+            scene["storyboard"] = None
+    print("[OK] Storyboards Designed for All Scenes")
 
     # --------------------------------------------------
     # STEP 7
-    # Render Video
+    # Generate Multi-Scene HTML & Render Videos
     # --------------------------------------------------
 
-    renderer = HyperFramesClient()
+    ms_gen = MultiSceneGenerator()
+    html_files = ms_gen.generate(scenes)
+    print(f"[OK] Multi-Scene HTML Generated ({len(html_files)} files)")
 
-    renderer.render()
+    ms_renderer = MultiSceneRenderer()
+    mp4_files = ms_renderer.render(scenes)
+    print(f"[OK] Multi-Scene MP4s Rendered ({len(mp4_files)} files)")
 
-    print("[OK] Animation Rendered")
+    # --------------------------------------------------
+    # STEP 8
+    # Merge Scenes into final_video.mp4
+    # --------------------------------------------------
+
+    merger = VideoMerger()
+    final_video = merger.merge(mp4_files)
+    print(f"[OK] Final Video Created: {final_video}")
 
     print("=" * 60)
-    print("SESSION 5 COMPLETE")
+    print("AI VIDEO PRODUCTION PIPELINE COMPLETE")
     print("=" * 60)
 
 

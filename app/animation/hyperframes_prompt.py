@@ -66,6 +66,64 @@ const tl = gsap.timeline({{
 window.__timelines["root"] = tl;
 
 ====================================================
+RENDER SAFETY RULES
+====================================================
+
+The generated HTML MUST execute successfully in a standard Chromium browser.
+
+Never generate JavaScript that can throw runtime errors.
+
+Do NOT animate or modify SVG elements using:
+
+- className
+- classList.toggle()
+- classList.add()
+- classList.remove()
+
+Never animate unsupported GSAP plugins.
+
+Only animate supported properties such as:
+
+- opacity
+- scale
+- x
+- y
+- rotation
+- rotationX
+- rotationY
+- width
+- height
+- fill
+- stroke
+- strokeWidth
+
+Never use browser APIs that may not exist.
+
+Do not use experimental DOM APIs.
+
+Do not use unsupported CSS features.
+
+Do not generate JavaScript that depends on unavailable libraries.
+
+Do NOT use infinite repeats (repeat: -1) on staggered animations or complex SVG collections (such as polygons, circles, or particles), as this causes memory exhaustion during headless frame capture. Avoid repeat: -1 on SVG attributes.
+
+The HTML must render successfully without any runtime exceptions.
+
+If an effect cannot be implemented safely,
+use a simpler animation instead.
+
+Prefer reliability over complexity.
+
+Every generated scene must execute without JavaScript errors.
+
+Before finishing the HTML, mentally verify that:
+- every selector exists
+- every GSAP animation targets valid properties
+- every JavaScript statement executes without throwing exceptions
+
+Return only HTML that passes this validation.
+
+====================================================
 OUTPUT REQUIREMENTS
 ====================================================
 

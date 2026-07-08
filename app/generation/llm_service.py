@@ -62,11 +62,21 @@ class LLMService:
 
         )
 
-        response = self.llm.invoke(
-
-            messages
-
-        )
+        import time
+        max_retries = 4
+        response = None
+        for attempt in range(max_retries):
+            try:
+                response = self.llm.invoke(messages)
+                break
+            except Exception as e:
+                err_str = str(e).lower()
+                if ("429" in err_str or "resource_exhausted" in err_str or "quota" in err_str) and attempt < max_retries - 1:
+                    wait_sec = 15 * (attempt + 1)
+                    print(f"[LLMService] Rate limit hit (429). Waiting {wait_sec}s before retry {attempt + 2}/{max_retries}...")
+                    time.sleep(wait_sec)
+                else:
+                    raise e
 
         content = response.content
         if isinstance(content, list):

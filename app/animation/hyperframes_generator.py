@@ -14,11 +14,27 @@ class HyperFramesGenerator:
             r"C:\Users\Anand\Desktop\hyperframes-project\my-video\index.html"
         )
 
-    def generate(self, heygen_script):
+    def generate(self, heygen_script, storyboard=None):
+
+        if storyboard is None:
+            user_prompt = heygen_script
+        else:
+            user_prompt = f"""
+NARRATION
+========================
+
+{heygen_script}
+
+
+STORYBOARD
+========================
+
+{storyboard}
+"""
 
         html = self.llm.generate(
 
-            user_prompt=heygen_script,
+            user_prompt=user_prompt,
 
             system_prompt=HYPERFRAMES_PROMPT
 

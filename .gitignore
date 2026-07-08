@@ -1,20 +1,42 @@
-# Virtual Environment & Secrets
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual Environment
 venv/
 .env
-__pycache__/
-*.pyc
 
-# ML Models & Caches
+# IDE
+.vscode/
+.idea/
+
+# Python cache
+.pytest_cache/
+.mypy_cache/
+
+# Hugging Face
 hf_cache/
-.paddlex/
 
-# Heavy Media Files
-uploads/
+# Generated data
+downloads/
 audio/
-frames/
-clips/
-ocr/
+transcripts/
+outputs/
+vector_db/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+
+# Rendered videos
 *.mp4
-*.wav
-*.jpg
-*.png
+
+# HyperFrames renders
+renders/
